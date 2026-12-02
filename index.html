@@ -1,140 +1,83 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Indeks Ekoteologi - BDK Denpasar</title>
 <style>
-*{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
-body{margin:0;background:#f6f7f2;color:#222}
-header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:1px solid #eee;position:sticky;top:0}
-.logo{display:flex;gap:10px;align-items:center}
-.logo-icon{background:#1a5d2e;color:#fff;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
-.logo b{font-size:17px}
-.logo span{font-size:12px;color:#666;display:block}
-nav a{margin:0 12px;text-decoration:none;color:#333;font-weight:600;font-size:14px}
-.btn-green{background:#1a5d2e;color:#fff;padding:10px 16px;border:none;border-radius:8px;font-weight:700;cursor:pointer}
+*{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}body{margin:0;background:#f6f7f2}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:1px solid #eee}
+.logo{display:flex;gap:10px;align-items:center}.logo-icon{background:#1a5d2e;color:#fff;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.logo b{font-size:17px}.logo span{font-size:12px;color:#666;display:block}
+nav a{margin:0 10px;text-decoration:none;color:#333;font-weight:600;font-size:14px}
+.btn-green{background:#1a5d2e;color:#fff;padding:10px 16px;border:none;border-radius:10px;font-weight:700;cursor:pointer}
 .wrap{max-width:1000px;margin:20px auto;padding:0 16px}
-.banner{background:#fff7d6;border:1px solid #ffe9a8;padding:14px 16px;border-radius:12px;display:flex;justify-content:space-between;gap:12px;font-size:14px}
-.banner button{background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
-.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
-.step{color:#1a5d2e;font-weight:800;font-size:13px;letter-spacing:1px}
-h1{margin:6px 0 4px;font-size:26px}
-.sub{color:#666;font-size:14px}
-label{font-weight:700;font-size:14px;display:block;margin:18px 0 8px}
-.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
-@media(max-width:700px){.grid4{grid-template-columns:1fr 1fr} nav{display:none}}
-.cat{border:2px solid #eee;border-radius:14px;padding:16px;cursor:pointer}
+.banner{background:#fff7d6;border:1px solid #ffe9a8;padding:14px;border-radius:12px;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.card{background:#fff;border-radius:16px;padding:26px;box-shadow:0 4px 20px rgba(0,0,0,.05);margin-top:16px}
+.auth{display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;padding:0}
+@media(max-width:750px){.auth{grid-template-columns:1fr} nav{display:none}}
+.left{background:#1d5c2e;color:#fff;padding:32px}
+.left h2{font-size:32px;line-height:1.2;margin:10px 0}
+.left p{color:#d6e8da;font-size:14px}
+.left li{list-style:none;margin:12px 0;font-size:14px}
+.right{padding:28px}
+.tabs{display:flex;background:#f1f1f1;border-radius:10px;padding:4px;margin-bottom:20px}
+.tabs button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:700;cursor:pointer;background:transparent}
+.tabs button.active{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+label{font-weight:700;font-size:13px;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.grid4{grid-template-columns:1fr 1fr}}
+.cat{border:2px solid #eee;border-radius:14px;padding:14px;cursor:pointer}
 .cat.active{border-color:#1a5d2e;background:#f0f7f2}
-.cat .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;margin-bottom:12px}
-.cat b{font-size:14px;display:block}
-.cat small{color:#888}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:700px){.grid2{grid-template-columns:1fr}}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:14px}
-textarea{height:70px}
-.footer{text-align:center;color:#888;font-size:12px;padding:20px}
-.q{border:1px solid #eee;border-radius:12px;padding:14px;margin:12px 0}
-.q b{font-size:14px}
-.opts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.opts button{padding:8px 12px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer}
-.opts button.active{background:#1a5d2e;color:#fff;border-color:#1a5d2e}
-.result{background:#eef7f0;border-radius:12px;padding:20px;text-align:center;margin-top:20px}
+.q{border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}
+.opts button{padding:7px 11px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer;margin:2px}
+.opts button.active{background:#1a5d2e;color:#fff}
+.result{background:#eef7f0;border-radius:12px;padding:20px;text-align:center;margin-top:16px}
 .result h2{font-size:42px;margin:0;color:#1a5d2e}
-</style>
-</head>
-<body>
-<header>
-<div class="logo"><div class="logo-icon">🌿</div><div><b>Indeks Ekoteologi</b><span>Kalkulator Penilaian Diri - KMA 1215/2026</span></div></div>
-<nav><a href="#" onclick="showStep(1)">Beranda</a><a href="#" onclick="showStep(2)">Penilaian</a><a href="#" onclick="showStep(3)">Hasil</a><button class="btn-green" onclick="alert('Mode Tamu aktif - silahkan isi penilaian')">Masuk / Daftar</button></nav>
-</header>
-
+</style></head><body>
+<header><div class="logo"><div class="logo-icon">🌿</div><div><b>Indeks Ekoteologi</b><span>Kalkulator Penilaian Diri - KMA 1215/2026</span></div></div>
+<nav><a href="#" onclick="showPage('home')">Beranda</a><a href="#" onclick="showPage('penilaian')">Penilaian</a><a href="#" onclick="showPage('hasil')">Hasil</a><button class="btn-green" onclick="showPage('auth')">Masuk / Daftar</button></nav></header>
 <div class="wrap">
-<div class="banner"><div>👤 <b>Mode Tamu.</b> Isian tidak disimpan ke database dan akan hilang bila halaman ditutup/dimuat ulang. Di akhir Anda dapat mengunduh laporan PDF atau Excel.</div><button onclick="alert('Mode Tamu aktif')">Masuk / Daftar</button></div>
-
-<!-- STEP 1 -->
-<div class="card" id="step1" style="margin-top:16px">
-<div class="step">LANGKAH 1-2</div>
-<h1>Kategori & identitas lembaga</h1>
-<div class="sub">Kolom bertanda * wajib diisi.</div>
-
+<div class="banner"><div>👤 <b>Mode Tamu.</b> Isian tidak disimpan ke database dan akan hilang bila halaman ditutup. Di akhir Anda dapat mengunduh laporan PDF.</div><button onclick="showPage('auth')" style="background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">Masuk / Daftar</button></div>
+<div class="card auth" id="page-auth">
+<div class="left"><div style="font-size:12px;letter-spacing:1px;color:#b8d8bf;font-weight:800">AKUN PENILAI</div><h2>Simpan progres & pantau kemajuan lembaga Anda.</h2><p>Satu akun untuk semua penilaian lembaga Anda — dari penilaian awal sampai evaluasi rencana tindak lanjut.</p><ul style="padding:0"><li>✅ Jawaban tersimpan otomatis di perangkat</li><li>✅ Lanjutkan dari perangkat mana pun*</li><li>✅ Dasbor riwayat & grafik tren indeks</li><li>✅ Unduh laporan PDF dan Excel</li></ul><p style="font-size:11px;color:#a8c8ae">* Di versi GitHub Pages, data tersimpan di browser ini.</p></div>
+<div class="right">
+<div class="tabs"><button id="tabMasuk" class="active" onclick="tabAuth('masuk')">Masuk</button><button id="tabDaftar" onclick="tabAuth('daftar')">Daftar Akun</button></div>
+<div id="formMasuk"><label>Email *</label><input id="loginEmail" placeholder="nama@email.com"><label>Kata sandi *</label><input id="loginPass" type="password" placeholder="min. 8 karakter"><button class="btn-green" style="width:100%;margin-top:18px;padding:13px" onclick="doLogin()">Masuk →</button><p style="font-size:13px;text-align:center;color:#666">Belum punya akun? <a href="#" onclick="tabAuth('daftar')">Daftar gratis</a> • Atau <a href="#" onclick="showPage('penilaian')">Lanjut sebagai Tamu</a></p></div>
+<div id="formDaftar" style="display:none">
+<div class="grid2"><div><label>Nama lengkap *</label><input id="dNama" placeholder="Nama lengkap"></div><div><label>Email *</label><input id="dEmail" placeholder="nama@email.com"></div></div>
+<div class="grid2"><div><label>Kata sandi *</label><input id="dPass" type="password" placeholder="min. 8 karakter"></div><div><label>Ulangi kata sandi *</label><input id="dPass2" type="password" placeholder="Ulangi kata sandi"></div></div>
+<label>Nama lembaga / satuan kerja *</label><input id="dLembaga" placeholder="mis. Balai Diklat Keagamaan Denpasar" value="Balai Diklat Keagamaan Denpasar">
+<div class="grid2"><div><label>Kategori lembaga</label><select id="dKat"><option>— pilih —</option><option>Kantor Ekoteologis</option><option>Kampus Ekoteologis</option><option>Madrasah/Sekolah Keagamaan Ekoteologis</option><option>Rumah Ibadah Ekoteologis</option></select></div><div><label>Kluster</label><select id="dKluster"><option>Pilih kategori terlebih dahulu</option><option>Balai Diklat Keagamaan</option><option>Kantor Kemenag</option><option>Madrasah</option><option>Pesantren</option><option>Rumah Ibadah</option></select></div></div>
+<div class="grid2"><div><label>Provinsi *</label><select id="dProv"><option>— pilih provinsi —</option><option selected>Bali</option><option>Jawa Tengah</option><option>Jawa Timur</option><option>Jawa Barat</option><option>DKI Jakarta</option></select></div><div><label>Kabupaten/Kota</label><input id="dKab" placeholder="Kota Denpasar" value="Kota Denpasar"></div></div>
+<div class="grid2"><div><label>Jabatan</label><input id="dJabatan" placeholder="mis. Widyaiswara / Kepala BDK"></div><div><label>No. HP/WhatsApp</label><input id="dHp" placeholder="08xxxxxxxxxx"></div></div>
+<button class="btn-green" style="width:100%;margin-top:18px;padding:13px" onclick="doDaftar()">Daftar Akun →</button>
+</div>
+</div></div>
+<div class="card" id="page-penilaian" style="display:none">
+<div style="color:#1a5d2e;font-weight:800;font-size:13px">LANGKAH 1-2</div><h1>Kategori & identitas lembaga</h1>
 <label>Kategori penilaian *</label>
 <div class="grid4">
-<div class="cat" onclick="pilihKategori(this,'Kantor Ekoteologis',79,1.247)"><div class="ic" style="background:#1a5d2e">🏢</div><b>Kantor Ekoteologis</b><small>79 indikator • min 1.247</small></div>
-<div class="cat" onclick="pilihKategori(this,'Kampus Ekoteologis',79,1.224)"><div class="ic" style="background:#0e6b7a">🎓</div><b>Kampus Ekoteologis</b><small>79 indikator • min 1.224</small></div>
-<div class="cat" onclick="pilihKategori(this,'Madrasah/Sekolah Keagamaan Ekoteologis',67,1.315)"><div class="ic" style="background:#b07a1a">🏫</div><b>Madrasah/Sekolah Keagamaan Ekoteologis</b><small>67 indikator • min 1.315</small></div>
-<div class="cat" onclick="pilihKategori(this,'Rumah Ibadah Ekoteologis',62,1.235)"><div class="ic" style="background:#6a3fb5">🕌</div><b>Rumah Ibadah Ekoteologis</b><small>62 indikator • min 1.235</small></div>
+<div class="cat" onclick="pilihKat(this,'Kantor Ekoteologis',79,1.247)"><div style="font-size:24px">🏢</div><b>Kantor Ekoteologis</b><small>79 indikator • min 1.247</small></div>
+<div class="cat" onclick="pilihKat(this,'Kampus Ekoteologis',79,1.224)"><div style="font-size:24px">🎓</div><b>Kampus Ekoteologis</b><small>79 indikator • min 1.224</small></div>
+<div class="cat" onclick="pilihKat(this,'Madrasah/Sekolah Keagamaan Ekoteologis',67,1.315)"><div style="font-size:24px">🏫</div><b>Madrasah/Sekolah Ekoteologis</b><small>67 indikator • min 1.315</small></div>
+<div class="cat" onclick="pilihKat(this,'Rumah Ibadah Ekoteologis',62,1.235)"><div style="font-size:24px">🕌</div><b>Rumah Ibadah Ekoteologis</b><small>62 indikator • min 1.235</small></div>
 </div>
-
-<div class="grid2">
-<div><label>Kluster / jenis lembaga *</label>
-<select id="kluster"><option>Pilih kategori terlebih dahulu</option><option>Balai Diklat Keagamaan</option><option>Kantor Kementerian Agama</option><option>Madrasah</option><option>Pesantren</option><option>Rumah Ibadah</option></select></div>
-<div><label>Nama lembaga / satuan kerja *</label><input id="nama" placeholder="mis. Balai Diklat Keagamaan Denpasar"></div>
+<div class="grid2"><div><label>Nama lembaga *</label><input id="namaLembaga" value="Balai Diklat Keagamaan Denpasar"></div><div><label>Provinsi</label><input value="Bali"></div></div>
+<div style="text-align:right;margin-top:16px"><button class="btn-green" onclick="mulaiNilai()">Lanjut ke Penilaian →</button></div>
+<div id="listIndikator"></div><div id="hasil"></div>
 </div>
-<div class="grid2">
-<div><label>Provinsi *</label><select id="prov"><option>— pilih provinsi —</option><option selected>Bali</option><option>Jawa Tengah</option><option>Jawa Timur</option><option>Jawa Barat</option><option>DKI Jakarta</option><option>Nusa Tenggara Barat</option><option>Nusa Tenggara Timur</option></select></div>
-<div><label>Kabupaten/Kota</label><input id="kab" placeholder="mis. Kota Denpasar" value="Kota Denpasar"></div>
+<div class="card" id="page-hasil" style="display:none"><h1>Hasil</h1><p>Isi penilaian dulu, hasil akan muncul di halaman Penilaian. Untuk cetak PDF, tekan Ctrl+P.</p><button class="btn-green" onclick="window.print()">Cetak / Simpan PDF</button></div>
+<div style="text-align:center;color:#888;font-size:12px;padding:20px">Dikembangkan oleh BDK Denpasar • KMA 1215/2026 • Tampilan mengadopsi Indeks Ekoteologi BDK Semarang</div>
 </div>
-<label>Alamat</label><textarea id="alamat" placeholder="Jl. ...">Jl. Raya Puputan No. 110, Renon, Denpasar, Bali</textarea>
-<div style="text-align:right;margin-top:20px"><button class="btn-green" onclick="lanjut()">Lanjut ke Penilaian →</button></div>
-</div>
-
-<!-- STEP 2 -->
-<div class="card" id="step2" style="margin-top:16px;display:none">
-<div class="step">LANGKAH 2-2</div>
-<h1 id="judulKat">Penilaian Indikator</h1>
-<div class="sub" id="infoKat">Isi semua indikator: 0 = Tidak Ada, 1 = Ada sebagian, 2 = Ada & berjalan, 3 = Baik & terdokumentasi. Semua transparan dan bisa dicek satu per satu.</div>
-<div id="listIndikator"></div>
-<button class="btn-green" style="width:100%;padding:14px;font-size:16px" onclick="hitung()">HITUNG INDEKS EKO →</button>
-<div id="hasil"></div>
-</div>
-
-<!-- STEP 3 -->
-<div class="card" id="step3" style="margin-top:16px;display:none">
-<h1>Hasil Penilaian</h1><p>Lihat hasil di Langkah 2, atau unduh dengan Print (Ctrl+P) untuk jadi PDF.</p>
-<button class="btn-green" onclick="window.print()">Cetak / Simpan PDF</button>
-</div>
-</div>
-<div class="footer">Dikembangkan oleh BDK Denpasar • KMA 1215/2026 • Mode Tamu - Data tersimpan di perangkat Anda</div>
-
 <script>
-let kategori="", jml=0, minNilai=0;
-function pilihKategori(el,nama,jumlah,min){
-document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
-el.classList.add('active'); kategori=nama; jml=jumlah; minNilai=min;
-}
-function showStep(n){
-document.getElementById('step1').style.display=n==1?'block':'none';
-document.getElementById('step2').style.display=n==2?'block':'none';
-document.getElementById('step3').style.display=n==3?'block':'none';
-}
-function lanjut(){
-if(!kategori){alert('Pilih kategori dulu!');return;}
-if(!document.getElementById('nama').value){alert('Isi nama lembaga dulu!');return;}
-document.getElementById('judulKat').innerText='Penilaian - '+kategori;
-document.getElementById('infoKat').innerText=kategori+' • '+jml+' indikator • Nilai minimal '+minNilai+' • Nama: '+document.getElementById('nama').value;
-let html=''; const dims=['Efisiensi','Kualitas Layanan','Optimalisasi Anggaran','Inovasi & Lingkungan'];
-for(let i=1;i<=jml;i++){
-let d=dims[(i-1)%4];
-html+='<div class="q"><b>'+i+'. ['+d+'] Indikator '+i+' - '+kategori+'</b><div style="font-size:13px;color:#666">Bukti: isi sesuai kondisi nyata lembaga. Contoh: dokumen, foto, laporan, SK.</div><div class="opts" data-q="'+i+'"><button onclick="setNilai(this,0)">0 - Tidak Ada</button><button onclick="setNilai(this,1)">1 - Sebagian</button><button onclick="setNilai(this,2)">2 - Berjalan</button><button onclick="setNilai(this,3)">3 - Baik</button></div></div>';
-}
-document.getElementById('listIndikator').innerHTML=html;
-showStep(2); window.scrollTo(0,0);
-}
-function setNilai(btn,val){
-let p=btn.parentElement; p.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); p.dataset.nilai=val;
-}
-function hitung(){
-let total=0, isi=0;
-document.querySelectorAll('.opts').forEach(o=>{ if(o.dataset.nilai!==undefined){total+=parseInt(o.dataset.nilai); isi++;} });
-if(isi==0){alert('Isi minimal 1 indikator dulu');return;}
-let rata=total/isi;
-let indeks=(rata/3*4).toFixed(2);
-let status = indeks>=minNilai ? '✅ MEMENUHI STANDAR MINIMAL ('+minNilai+')' : '⚠️ BELUM MEMENUHI STANDAR MINIMAL ('+minNilai+')';
-document.getElementById('hasil').innerHTML='<div class="result"><div>'+kategori+' - '+document.getElementById('nama').value+'</div><h2>'+indeks+'</h2><div>Rata-rata '+rata.toFixed(2)+' dari 3 • Terisi '+isi+' dari '+jml+' indikator</div><b>'+status+'</b><p style="font-size:13px;color:#555">Perhitungan transparan: (Total Skor '+total+' / Terisi '+isi+' / 3) x 4 = '+indeks+'</p></div>';
-showStep(2);
-document.getElementById('hasil').scrollIntoView({behavior:'smooth'});
-}
-</script>
-</body>
-</html>
+let kat='',jml=0,minN=0;
+function showPage(p){['auth','penilaian','hasil'].forEach(x=>document.getElementById('page-'+x).style.display=(x==p?'block':'none')); if(p=='auth')document.getElementById('page-auth').style.display='grid';}
+function tabAuth(t){document.getElementById('formMasuk').style.display=t=='masuk'?'block':'none';document.getElementById('formDaftar').style.display=t=='daftar'?'block':'none';document.getElementById('tabMasuk').classList.toggle('active',t=='masuk');document.getElementById('tabDaftar').classList.toggle('active',t=='daftar');}
+function doDaftar(){let e=document.getElementById('dEmail').value,p=document.getElementById('dPass').value,p2=document.getElementById('dPass2').value;if(!e||p.length<8){alert('Isi Email & kata sandi min 8 karakter');return;}if(p!==p2){alert('Ulangi kata sandi tidak sama');return;}localStorage.setItem('bdk_user',JSON.stringify({email:e,pass:p,nama:document.getElementById('dNama').value,lembaga:document.getElementById('dLembaga').value}));alert('Berhasil Daftar! Sekarang silahkan Masuk.');tabAuth('masuk');}
+function doLogin(){let e=document.getElementById('loginEmail').value,p=document.getElementById('loginPass').value;let u=JSON.parse(localStorage.getItem('bdk_user')||'null');if(u&&u.email==e&&u.pass==p){alert('Selamat datang, '+u.nama+'!');showPage('penilaian');}else if(!u){alert('Belum ada akun terdaftar di perangkat ini. Silahkan Daftar dulu atau lanjut sebagai Tamu.');}else{alert('Email / kata sandi salah');}}
+function pilihKat(el,nama,jumlah,min){document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));el.classList.add('active');kat=nama;jml=jumlah;minN=min;}
+function mulaiNilai(){if(!kat){alert('Pilih kategori dulu!');return;}let html='<h2 style="margin-top:24px">Penilaian - '+kat+' ('+jml+' indikator)</h2>';for(let i=1;i<=jml;i++){html+='<div class="q"><b>'+i+'. Indikator '+i+' - '+kat+'</b><div style="font-size:13px;color:#666">Nilai: 0 Tidak Ada, 1 Sebagian, 2 Berjalan, 3 Baik & terdokumentasi</div><div class="opts" data-q="'+i+'"><button onclick="setN(this,0)">0</button><button onclick="setN(this,1)">1</button><button onclick="setN(this,2)">2</button><button onclick="setN(this,3)">3</button></div></div>';}html+='<button class="btn-green" style="width:100%;padding:14px" onclick="hitung()">HITUNG INDEKS EKO</button>';document.getElementById('listIndikator').innerHTML=html;window.scrollTo(0,400);}
+function setN(b,v){let p=b.parentElement;p.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');p.dataset.nilai=v;}
+function hitung(){let tot=0,isi=0;document.querySelectorAll('.opts').forEach(o=>{if(o.dataset.nilai!==undefined){tot+=parseInt(o.dataset.nilai);isi++;}});if(!isi){alert('Isi minimal 1 indikator');return;}let rata=tot/isi,indeks=(rata/3*4).toFixed(2);document.getElementById('hasil').innerHTML='<div class="result"><div>'+kat+' - '+document.getElementById('namaLembaga').value+'</div><h2>'+indeks+'</h2><div>Rata-rata '+rata.toFixed(2)+' • Terisi '+isi+' dari '+jml+'</div><b>'+(indeks>=minN?'✅ MEMENUHI MINIMAL '+minN:'⚠️ BELUM MEMENUHI MINIMAL '+minN)+'</b><p style="font-size:13px">Perhitungan: ('+tot+' / '+isi+' / 3) x 4 = '+indeks+'</p></div>';document.getElementById('hasil').scrollIntoView({behavior:'smooth'});}
+</script></body></html>
