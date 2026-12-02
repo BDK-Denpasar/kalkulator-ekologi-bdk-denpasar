@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Indeks EKO - BDK Denpasar</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#f0f4f8;color:#1e293b}
+.header{background:#0f3d5e;color:white;padding:28px 20px;text-align:center}
+.header h1{margin:0;font-size:26px}
+.header p{margin:8px 0 0;opacity:.9}
+.container{max-width:800px;margin:-10px auto 30px;background:white;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.1);padding:24px}
+label{font-weight:700;display:block;margin:18px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+button{width:100%;margin-top:22px;background:#0f766e;color:white;border:none;padding:15px;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer}
+button:hover{background:#0b5e57}
+.result{margin-top:22px;background:#ecfdf5;border:2px solid #14b8a6;border-radius:14px;padding:20px;text-align:center;display:none}
+.result h2{margin:0;font-size:42px;color:#0f766e}
+.result p{margin:6px 0}
+.badge{display:inline-block;padding:6px 14px;border-radius:20px;font-weight:700;color:white;margin-top:8px}
+.footer{text-align:center;color:#64748b;font-size:13px;padding:0 20px 30px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+td,th{border:1px solid #e2e8f0;padding:8px;text-align:left}
+th{background:#f1f5f9}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>Kalkulator Indeks EKO</h1>
+<p>Balai Diklat Keagamaan Denpasar - Model SPBE BDK Semarang</p>
+</div>
+<div class="container">
+<label>Nama Unit / Satker</label>
+<input id="nama" placeholder="Contoh: BDK Denpasar">
+<div class="grid">
+<div><label>Efisiensi (0-100)</label><input type="number" id="efisiensi" value="85" min="0" max="100"></div>
+<div><label>Kualitas Layanan (0-100)</label><input type="number" id="kualitas" value="88" min="0" max="100"></div>
+<div><label>Optimalisasi Anggaran (0-100)</label><input type="number" id="anggaran" value="80" min="0" max="100"></div>
+<div><label>Inovasi & Digitalisasi (0-100)</label><input type="number" id="inovasi" value="90" min="0" max="100"></div>
+</div>
+<label>Kategori</label>
+<select id="kategori"><option>SPBE</option><option>Pelayanan Publik</option><option>Pembelajaran</option><option>Lainnya</option></select>
+<button onclick="hitung()">HITUNG INDEKS EKO</button>
+<div class="result" id="hasil">
+<p id="namaHasil" style="font-weight:800"></p>
+<h2 id="nilai">0</h2>
+<p>Indeks EKO</p>
+<span class="badge" id="badge">-</span>
+<table>
+<tr><th>Indikator</th><th>Nilai</th><th>Bobot</th></tr>
+<tr><td>Efisiensi</td><td id="t1"></td><td>30%</td></tr>
+<tr><td>Kualitas Layanan</td><td id="t2"></td><td>30%</td></tr>
+<tr><td>Optimalisasi Anggaran</td><td id="t3"></td><td>20%</td></tr>
+<tr><td>Inovasi & Digitalisasi</td><td id="t4"></td><td>20%</td></tr>
+</table>
+<p id="saran" style="margin-top:12px;font-size:14px"></p>
+</div>
+</div>
+<div class="footer">© 2026 BDK Denpasar | Dibuat oleh Arya Warads - warads75-png</div>
+<script>
+function hitung(){
+let e=+document.getElementById('efisiensi').value||0;
+let k=+document.getElementById('kualitas').value||0;
+let a=+document.getElementById('anggaran').value||0;
+let i=+document.getElementById('inovasi').value||0;
+let total=(e*0.3+k*0.3+a*0.2+i*0.2).toFixed(1);
+document.getElementById('nilai').innerText=total;
+document.getElementById('namaHasil').innerText=document.getElementById('nama').value||'BDK Denpasar';
+document.getElementById('t1').innerText=e; document.getElementById('t2').innerText=k;
+document.getElementById('t3').innerText=a; document.getElementById('t4').innerText=i;
+let b=document.getElementById('badge'); let s=document.getElementById('saran');
+if(total>=90){b.innerText='SANGAT BAIK';b.style.background='#059669';s.innerText='Pertahankan! Sudah layak jadi contoh nasional.'}
+else if(total>=80){b.innerText='BAIK';b.style.background='#0284c7';s.innerText='Bagus, tingkatkan sedikit di inovasi dan efisiensi.'}
+else if(total>=70){b.innerText='CUKUP';b.style.background='#d97706';s.innerText='Perlu perbaikan di anggaran dan kualitas layanan.'}
+else{b.innerText='PERLU PERBAIKAN';b.style.background='#dc2626';s.innerText='Perlu evaluasi menyeluruh dan pendampingan.'}
+document.getElementById('hasil').style.display='block';
+window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
